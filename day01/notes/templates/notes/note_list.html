@@ -1,0 +1,18 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}All Notes{% endblock %}
+
+{% block content %}
+<h2>Public Notes</h2>
+{% if notes %}
+    {% for note in notes %}
+    <div class="note-card">
+        <h3><a href="/notes/{{ note.pk }}/">{{ note.title }}</a></h3>
+        <!-- Django auto-escapes {{ note.title }} — this prevents XSS by default -->
+        <p class="note-date">{{ note.created_at|date:"N j, Y" }}</p>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No public notes yet.</p>
+{% endif %}
+{% endblock %}

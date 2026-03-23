@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SecureNotes{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .note-card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 12px 0; }
+        .note-date { color: #666; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <h1><a href="/">🔐 SecureNotes</a></h1>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

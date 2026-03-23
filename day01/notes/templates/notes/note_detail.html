@@ -1,0 +1,13 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ note.title }}</h2>
+<p class="note-date">{{ note.created_at|date:"N j, Y, P" }}</p>
+<hr>
+<p>{{ note.content }}</p>
+<!-- NOTE: NEVER use {{ note.content|safe }} unless you trust the content 100% -->
+<!-- The |safe filter disables XSS protection — a common Django security mistake -->
+<a href="/">← Back to notes</a>
+{% endblock %}
