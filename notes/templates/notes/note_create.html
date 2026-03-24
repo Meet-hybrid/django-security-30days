@@ -1,0 +1,37 @@
+{% extends 'notes/base.html' %}
+{% block title %}New Note{% endblock %}
+
+{% block content %}
+<div class="note-card">
+    <h2>Create a New Note</h2>
+
+    <!-- CSRF SECURITY LESSON:
+         The line below generates a hidden input like:
+         <input type="hidden" name="csrfmiddlewaretoken" value="abc123xyz...">
+         Without it, Django REJECTS the form submission with a 403 error.
+         This protects against Cross-Site Request Forgery attacks. -->
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+
+        <div class="form-group">
+            {{ form.content.label_tag }}
+            {{ form.content }}
+            {{ form.content.errors }}
+        </div>
+
+        <div class="form-group">
+            {{ form.is_public }} {{ form.is_public.label_tag }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Note</button>
+        <a href="/" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

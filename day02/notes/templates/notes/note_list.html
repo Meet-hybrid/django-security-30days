@@ -1,0 +1,25 @@
+{% extends 'notes/base.html' %}
+{% block title %}SecureNotes — Home{% endblock %}
+
+{% block content %}
+<h2>Public Notes</h2>
+
+{% if notes %}
+    {% for note in notes %}
+    <div class="note-card">
+        <h3><a href="{% url 'note_detail' note.pk %}">{{ note.title }}</a></h3>
+        <p class="note-date">{{ note.created_at|date:"N j, Y" }}</p>
+        <div class="actions">
+            <a href="{% url 'note_edit' note.pk %}" class="btn btn-secondary">Edit</a>
+            <form method="POST" action="{% url 'note_delete' note.pk %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger"
+                    onclick="return confirm('Delete this note?')">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No public notes yet. <a href="{% url 'note_create' %}">Create the first one!</a></p>
+{% endif %}
+{% endblock %}

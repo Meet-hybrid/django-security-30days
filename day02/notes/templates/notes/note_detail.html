@@ -1,0 +1,20 @@
+{% extends 'notes/base.html' %}
+{% block title %}{{ note.title }}{% endblock %}
+
+{% block content %}
+<div class="note-card">
+    <h2>{{ note.title }}</h2>
+    <p class="note-date">{{ note.created_at|date:"N j, Y, P" }}</p>
+    <hr>
+    <p>{{ note.content }}</p>
+    <div class="actions">
+        <a href="{% url 'note_edit' note.pk %}" class="btn btn-secondary">Edit</a>
+        <form method="POST" action="{% url 'note_delete' note.pk %}" style="display:inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger"
+                onclick="return confirm('Delete this note?')">Delete</button>
+        </form>
+        <a href="/" class="btn btn-secondary">← Back</a>
+    </div>
+</div>
+{% endblock %}

@@ -5,14 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SecureNotes{% endblock %}</title>
     <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        .note-card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 12px 0; }
-        .note-date { color: #666; font-size: 0.85em; }
+        * { box-sizing: border-box; }
+        body { font-family: sans-serif; max-width: 860px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        nav { display: flex; justify-content: space-between; align-items: center; background: #1a1a2e; padding: 14px 20px; border-radius: 8px; margin-bottom: 24px; }
+        nav a { color: white; text-decoration: none; font-size: 1.1em; font-weight: bold; }
+        .btn { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #4CAF50; color: white; }
+        .btn-danger  { background: #e53935; color: white; }
+        .btn-secondary { background: #555; color: white; }
+        .note-card { background: white; border-radius: 8px; padding: 16px 20px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .note-card h3 a { color: #1a1a2e; text-decoration: none; }
+        .note-date { color: #888; font-size: 0.82em; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 14px; }
+        input[type=text], textarea, select { width: 100%; padding: 9px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+        .errorlist { color: #e53935; font-size: 13px; padding: 0; list-style: none; }
+        .actions { display: flex; gap: 8px; margin-top: 10px; }
+        .alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; background: #fff3cd; border: 1px solid #ffc107; }
     </style>
 </head>
 <body>
-    <h1><a href="/">🔐 SecureNotes</a></h1>
-    <hr>
+    <nav>
+        <a href="/">🔐 SecureNotes</a>
+        <a href="{% url 'note_create' %}" class="btn btn-primary">+ New Note</a>
+    </nav>
     {% block content %}{% endblock %}
 </body>
 </html>
